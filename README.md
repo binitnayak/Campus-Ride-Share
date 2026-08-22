@@ -1,36 +1,121 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
-## Getting Started
+# 🚗 Campus Ride Share
 
-First, run the development server:
+<p align="center">
+  <strong>A campus-focused ride-sharing platform built to make student transportation easier, smarter, and more convenient.</strong>
+</p>
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+<p align="center">
+  <a href="https://github.com/binitnayak/Campus-Ride-Share">
+    <img src="https://img.shields.io/badge/GitHub-Repository-181717?style=for-the-badge&logo=github" alt="GitHub">
+  </a>
+  <img src="https://img.shields.io/badge/Next.js-15-black?style=for-the-badge&logo=next.js" alt="Next.js">
+  <img src="https://img.shields.io/badge/React-TypeScript-blue?style=for-the-badge&logo=react" alt="React">
+</p>
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+---
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## 🌐 Overview
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+**Campus Ride Share** is a web application designed for students who want to **offer, discover, and book rides** within or around their campus.
 
-## Learn More
+The platform focuses on making student transportation more organized by bringing ride discovery and booking into one place.
 
-To learn more about Next.js, take a look at the following resources:
+### 🎯 Problem
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Students often depend on informal communication to find rides to and from campus.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+This can make it difficult to:
 
-## Deploy on Vercel
+- Find available rides
+- Know the ride details
+- Coordinate with other students
+- Keep track of bookings
+- Manage offered rides
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+### 💡 Solution
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Campus Ride Share provides a centralized platform where students can:
+
+> **Create → Discover → Book → Manage**
+
+their campus rides through a single application.
+
+---
+
+## ✨ Features
+
+### 🚘 Ride Management
+
+- Create a new ride
+- Add ride information
+- View available rides
+- View individual ride details
+- Manage published rides
+
+### 🎫 Booking System
+
+- Browse available rides
+- Book a ride
+- View booking information
+- Manage existing bookings
+
+### 📊 Dashboard
+
+- Centralized user dashboard
+- Ride management
+- Booking management
+- Quick access to important information
+
+### 📱 Modern UI
+
+- Responsive layout
+- Clean navigation
+- Component-based interface
+- Mobile-friendly design
+
+---
+
+## 🧰 Tech Stack
+
+| Technology | Purpose |
+|------------|---------|
+| ⚛️ React | UI development |
+| ▲ Next.js | Full-stack web framework |
+| 📘 TypeScript | Type-safe development |
+| 🎨 CSS / Tailwind CSS | Styling |
+| 🗄️ MongoDB | Database |
+| 🔗 Next.js API | Backend/API functionality |
+| 🐙 Git & GitHub | Version control |
+| ▲ Vercel | Deployment |
+
+---
+
+## 🏗️ Application Structure
+
+```text
+Campus-Ride-Share/
+│
+└── frontend/
+    │
+    ├── app/
+    │   │
+    │   ├── dashboard/
+    │   │   └── page.tsx
+    │   │
+    │   ├── rides/
+    │   │   └── [id]/
+    │   │       └── page.tsx
+    │   │
+    │   ├── bookings/
+    │   │   └── page.tsx
+    │   │
+    │   └── page.tsx
+    │
+    ├── public/
+    │
+    ├── package.json
+    ├── tsconfig.json
+    └── README.md
+
+
