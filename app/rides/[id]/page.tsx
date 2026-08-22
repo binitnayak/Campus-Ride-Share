@@ -1,7 +1,9 @@
+
 "use client";
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
 
 type Ride = {
   id: string;
@@ -15,11 +17,27 @@ type Ride = {
   note: string;
 };
 
+type Booking = {
+  id: string;
+  rideId: string;
+  pickup: string;
+  destination: string;
+  date: string;
+  time: string;
+  seats: number;
+  price: number;
+  total: number;
+  vehicle: string;
+  status: string;
+};
+
 export default function RideDetailsPage({
   params,
 }: {
   params: Promise<{ id: string }>;
 }) {
+  const router = useRouter();
+
   const [ride, setRide] = useState<Ride | null>(null);
   const [notFound, setNotFound] = useState(false);
   const [selectedSeats, setSelectedSeats] = useState(1);
@@ -87,6 +105,50 @@ export default function RideDetailsPage({
     });
   }
 
+  // BOOK RIDE
+  function handleBookRide() {
+    if (!ride) return;
+
+    const savedBookings = localStorage.getItem("campusBookings");
+
+    let existingBookings: Booking[] = [];
+
+    try {
+      existingBookings = savedBookings
+        ? JSON.parse(savedBookings)
+        : [];
+    } catch {
+      existingBookings = [];
+    }
+
+    const newBooking: Booking = {
+      id: `BK-${Date.now()}`,
+      rideId: ride.id,
+      pickup: ride.pickup,
+      destination: ride.destination,
+      date: ride.date,
+      time: ride.time,
+      seats: selectedSeats,
+      price: ride.price,
+      total: ride.price * selectedSeats,
+      vehicle: ride.vehicle,
+      status: "Confirmed",
+    };
+
+    const updatedBookings = [
+      ...existingBookings,
+      newBooking,
+    ];
+
+    localStorage.setItem(
+      "campusBookings",
+      JSON.stringify(updatedBookings)
+    );
+
+    // Redirect to My Bookings
+    router.push("/bookings");
+  }
+
   if (notFound) {
     return (
       <main className="min-h-screen bg-[#f7faf8] text-[#10231a]">
@@ -134,6 +196,7 @@ export default function RideDetailsPage({
       <main className="flex min-h-screen items-center justify-center bg-[#f7faf8]">
         <div className="text-center">
           <div className="text-4xl">🚗</div>
+
           <p className="mt-3 text-sm text-gray-500">
             Loading ride...
           </p>
@@ -149,13 +212,17 @@ export default function RideDetailsPage({
       {/* Navbar */}
       <nav className="border-b border-gray-100 bg-white">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
-          <Link href="/dashboard" className="flex items-center gap-3">
+          <Link
+            href="/dashboard"
+            className="flex items-center gap-3"
+          >
             <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#16834b] text-xl text-white">
               🚗
             </div>
 
             <div>
               <p className="font-bold">Campus Ride</p>
+
               <p className="text-xs text-gray-500">
                 Share your journey
               </p>
@@ -180,11 +247,11 @@ export default function RideDetailsPage({
           ← Back to rides
         </Link>
 
-        {/* Main */}
         <div className="mt-6 grid gap-6 lg:grid-cols-[1fr_340px]">
-          {/* Left */}
+          {/* LEFT */}
           <div className="space-y-6">
-            {/* Route Card */}
+
+            {/* Route */}
             <section className="rounded-3xl border border-gray-100 bg-white p-6 shadow-sm sm:p-8">
               <div className="flex items-center justify-between gap-4">
                 <div>
@@ -202,7 +269,6 @@ export default function RideDetailsPage({
                 </div>
               </div>
 
-              {/* Route */}
               <div className="mt-8 flex gap-5">
                 <div className="flex flex-col items-center">
                   <div className="h-4 w-4 rounded-full bg-[#16834b]" />
@@ -374,7 +440,7 @@ export default function RideDetailsPage({
             </section>
           </div>
 
-          {/* Right Booking Card */}
+          {/* RIGHT BOOKING CARD */}
           <aside className="lg:sticky lg:top-6 lg:h-fit">
             <div className="rounded-3xl border border-gray-100 bg-white p-6 shadow-lg shadow-green-900/5">
               <p className="text-sm text-gray-500">
@@ -426,17 +492,17 @@ export default function RideDetailsPage({
                 </span>
               </div>
 
-              {/* Book */}
+              {/* BOOK BUTTON */}
               <button
                 type="button"
+                onClick={handleBookRide}
                 className="mt-6 w-full rounded-xl bg-[#16834b] py-4 font-semibold text-white shadow-lg shadow-green-900/10 transition hover:bg-[#116b3d]"
               >
                 Book This Ride
               </button>
 
               <p className="mt-4 text-center text-xs leading-5 text-gray-400">
-                You will be able to see the booking in your My Bookings
-                section.
+                Your booking will appear in your My Bookings section.
               </p>
             </div>
           </aside>
